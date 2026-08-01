@@ -4,6 +4,9 @@
 
 This project is a CLI tool that takes a travel date (`YYYY-MM-DD`) entered by the user, uses an LLM to generate travel destination recommendations along with reasonings, searches for local popular eateries via map/places APIs, and ultimately produces a comprehensive travel report.
 
+* Development Period: 9 July 2026 (Thu) - 17 July 2026 (Fri)
+* Programming Language: Python 3.12.10
+
 ## 🛠️ 2. Features
 
 - CLI execution powered by `argparse`
@@ -24,7 +27,7 @@ travel_planner/
 ├── map_api.py               # Kakao/Naver place search API client
 ├── utils.py                 # Utility functions (date validation, JSON/Markdown saving, etc.)
 │
-├── results/                 # Output folder for generated results
+├── results/                 # Output folder for generated results (automatic generation)
 │   ├── 2026-07-16_travel_data.json
 │   └── 2026-07-16_travel_report.md
 │
@@ -39,7 +42,7 @@ travel_planner/
 Clone the repository and install the required dependencies:
 
 ```bash
-git clone git@github.com:freepoincare/prompt_manager.git
+git clone git@github.com:ejkim25/korea-travel-planner.git
 cd prompt_manager
 pip install -r requirements.txt
 ```
