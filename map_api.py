@@ -26,19 +26,19 @@ def _normalize_restaurant(item: dict, map_provider: str) -> dict:
 
 def _search_kakao(city: str) -> list[dict]:
     if not KAKAO_API_KEY:
-        raise ValueError("KAKAO_API_KEY가 설정되지 않았습니다.")
+        raise ValueError("KAKAO_API_KEY is not set.")
 
     url = "https://dapi.kakao.com/v2/local/search/keyword.json"
     headers = {"Authorization": f"KakaoAK {KAKAO_API_KEY}"}
     params = {"query": f"{city} 맛집", "size": 5}
-    response = requests.get(url, headers=headers, params=params, timeout=30)  # get: 조회, 검색
+    response = requests.get(url, headers=headers, params=params, timeout=30)  # get: retrieve, search
     response.raise_for_status()
     return response.json().get("documents", [])
 
 
 def _search_naver(city: str) -> list[dict]:
     if not NAVER_CLIENT_ID or not NAVER_CLIENT_SECRET:
-        raise ValueError("NAVER_CLIENT_ID와 NAVER_CLIENT_SECRET이 설정되지 않았습니다.")
+        raise ValueError("NAVER_CLIENT_ID and NAVER_CLIENT_SECRET are not set.")
 
     url = "https://openapi.naver.com/v1/search/local.json"
     headers = {
@@ -63,6 +63,6 @@ def search_restaurants(city: str, provider: str | None = None) -> list[dict]:
     elif provider == "naver":
         items = _search_naver(city)
     else:
-        raise ValueError(f"지원하지 않는 지도 API 제공자: {provider}")
+        raise ValueError(f"Unsupported map API provider: {provider}")
 
     return [_normalize_restaurant(item, provider) for item in items]

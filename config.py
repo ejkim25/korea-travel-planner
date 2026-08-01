@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-GEMINI_MODEL="gemini-3.1-flash-lite" #현재 무료 가능한 모델들: gemini-2.5-flash, gemini-2.5-flash-lite, gemini-3-flash, gemini-3.1-flash-lite, gemini-3.5-flash
+GEMINI_MODEL="gemini-3.1-flash-lite"  # currently free models: gemini-2.5-flash, gemini-2.5-flash-lite, gemini-3-flash, gemini-3.1-flash-lite, gemini-3.5-flash
 #GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
@@ -16,7 +16,7 @@ def validate_api_keys():
         raise ValueError(
             "GEMINI_API_KEY is not set.\n"
             "Please configure it in your .env file or export it in your shell.\n"
-            "터미널에서 환경변수 설정 예시: $> export GEMINI_API_KEY=\"YOUR_KEY\""
+            "Example of setting environment variables in the terminal: $> export GEMINI_API_KEY=\"YOUR_KEY\""
         )   # if this is raised, the function stops immediately.
     map_provider = None
     if KAKAO_API_KEY:
@@ -27,6 +27,6 @@ def validate_api_keys():
         raise ValueError(
             "Map provider's API KEY is not set (KAKAO_API_KEY or both NAVER_CLIENT_ID and NAVER_CLIENT_SECRET).\n"
             "Please configure it in your .env file or export it in your shell.\n"
-            "터미널에서 환경변수 설정 예시: $> export KAKAO_API_KEY=\"YOUR_KEY\""
+            "Example of setting environment variables in the terminal: $> export KAKAO_API_KEY=\"YOUR_KEY\""
         )
     return "gemini", map_provider

@@ -8,13 +8,13 @@ def validate_date(date_string):
         date = datetime.strptime(date_string, "%Y-%m-%d")  # returns sth like datetime.datetime(2026, 7, 13, 0, 0)
     except ValueError as exc:
         raise argparse.ArgumentTypeError(
-            f"올바르지 않은 날짜 형식입니다: '{date_string}'. YYYY-MM-DD 형식이어야 합니다."
+            f"Invalid date format: '{date_string}'. Must be in YYYY-MM-DD format."
         ) from exc  # 'from exc' tells Python: "This new error happened because of the original ValueError"
 
     # Check past date
     today = datetime.today().date()
     if date.date() < today:
-        raise argparse.ArgumentTypeError("과거 날짜는 입력할 수 없습니다.")
+        raise argparse.ArgumentTypeError("Past dates are not allowed.")
     
     return date
 
@@ -29,7 +29,7 @@ def load_cached_result(date):
     with open(filepath, encoding="utf-8") as f:
         data = json.load(f)
 
-    # 치명적 오류가 있었으면 캐시 사용 안 함
+    # Do not use cache if there were fatal errors
     fatal_errors = {"LLM_ERROR", "API_ERROR"}
 
     for error in data.get("errors", []):
